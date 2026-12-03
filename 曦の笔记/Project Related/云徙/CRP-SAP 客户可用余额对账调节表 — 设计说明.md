@@ -172,14 +172,14 @@ Base（report-agg）：`/v1/accountBalanceReconcileReport`
 
 **出参要点**（`AccountBalanceReconcileReportRespDto`）
 
-| 字段 | 说明 |
-| --- | --- |
-| 分页字段 | total = 客户 × 交易单元行数 |
-| dataDate / dataTime | 最近任务数据日期与执行时刻（展示用） |
-| currency / tolerance | 币种、平账容差（元，配置默认 `0.20`） |
-| dataSynced / degradedFilters | 数据是否齐全、降级说明（分号拆成数组） |
-| list | 当前页明细（A～V） |
-| summary | **与明细同筛选条件的全量**合计（非当前页），含平账率 |
+| 字段                           | 说明                           |
+| ---------------------------- | ---------------------------- |
+| 分页字段                         | total = 客户 × 交易单元行数          |
+| dataDate / dataTime          | 最近任务数据日期与执行时刻（展示用）           |
+| currency / tolerance         | 币种、平账容差（元，配置默认 `0.20`）       |
+| dataSynced / degradedFilters | 数据是否齐全、降级说明（分号拆成数组）          |
+| list                         | 当前页明细（A～V）                   |
+| summary                      | **与明细同筛选条件的全量**合计（非当前页），含平账率 |
 
 无日表数据时：查询返回空分页结果（不抛错）。
 
@@ -218,13 +218,13 @@ Base（report-agg）：`/v1/accountBalanceReconcileReport`
 
 account / report 各有同名计算器；**行级派生值以 account 写入为准**，report 查询不重算 S，合计金额对日表做 SUM，平账率用 `SUM(balanced=1)/行数`。
 
-| 列 | 公式 | 约定 |
-| --- | --- | --- |
-| H 毛差异 | F − G | F 为 null → H / R / S 均为 null；G 为 null 时按 0 |
-| Q CRP 侧调节小计 | J+…+P | 全 null → Q 为 null；有值求和，null 不计入 |
-| R 调节后差异 | H − I − Q（等价 F − I − (G + Q)） | 仅 H 缺失时 R 为 null；I / Q 为 null 时按 0 |
-| S 是否平账 | `0 ≤ R ≤ tolerance`（默认 0.2） | R 为 null → S 为 null；R &lt; 0 或超出容差为不平 |
-| 平账率 | `SUM(balanced=1) / 总行数` | 总行数 0 为 `-` |
+| 列           | 公式                             | 约定                                         |
+| ----------- | ------------------------------ | ------------------------------------------ |
+| H 毛差异       | F − G                          | F 为 null → H / R / S 均为 null；G 为 null 时按 0 |
+| Q CRP 侧调节小计 | J+…+P                          | 全 null → Q 为 null；有值求和，null 不计入            |
+| R 调节后差异     | H − I − Q（等价 F − I − (G + Q)）  | 仅 H 缺失时 R 为 null；I / Q 为 null 时按 0         |
+| S 是否平账      | $\|R\| \le tolerance$ （默认 0.2） | R 为 null → S 为 null；R &lt; 0 或超出容差为不平      |
+| 平账率         | `SUM(balanced=1) / 总行数`        | 总行数 0 为 `-`                                |
 
 金额经 `AccountBalanceCalculator.scale` 统一小数位。
 
