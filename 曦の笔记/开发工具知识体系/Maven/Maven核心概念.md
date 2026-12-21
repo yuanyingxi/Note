@@ -341,7 +341,7 @@ C:\Users\用户名\.m2\repository
 </settings>
 ```
 
-### 6.3 远程仓库
+## 6.3 远程仓库
 
 常见类型：
 
@@ -351,7 +351,7 @@ C:\Users\用户名\.m2\repository
 
 常见私服工具包括 Nexus Repository 和 JFrog Artifactory。
 
-### 6.4 私服在企业开发中的作用
+## 6.4 私服在企业开发中的作用
 
 私服可以保存公司内部公共 JAR、管理内部构件版本、缓存外部依赖、统一依赖来源并控制访问权限。例如公司将 `company-common` 发布到私服，其他项目通过坐标即可依赖：
 
@@ -363,7 +363,7 @@ C:\Users\用户名\.m2\repository
 </dependency>
 ```
 
-### 6.5 Maven 查找依赖的过程
+## 6.5 Maven 查找依赖的过程
 
 ``` text
 项目需要依赖 X
@@ -385,7 +385,7 @@ C:\Users\用户名\.m2\repository
 
 实际解析还会涉及仓库配置、镜像、更新策略、版本解析和元数据等机制。
 
-### 6.6 settings.xml 与 pom.xml 的区别
+## 6.6 settings.xml 与 pom.xml 的区别
 
 | 文件 | 作用 | 常见配置 |
 |---|---|---|
@@ -406,45 +406,44 @@ C:\Users\用户名\.m2\repository
 
 `pom.xml` 通常随项目提交到 Git；`settings.xml` 通常保存在开发者本地或构建服务器。私服账号密码应放在 `settings.xml` 的 `servers` 中，不要直接写进项目 POM。
 
-## 7. Maven 生命周期（Lifecycle）
-### 7.1 什么是生命周期？
+# 7. Maven 生命周期（Lifecycle）
+## 7.1 什么是生命周期？
 
-Maven 生命周期是对项目构建过程的标准化管理。Maven
-定义了三个相互独立的生命周期：
+Maven 生命周期是对项目构建过程的标准化管理。Maven 定义了三个相互独立的生命周期：
 
-| 生命周期 | 主要作用 |
-|---|---|
-| `clean` | 清理构建产生的文件 |
+| 生命周期      | 主要作用      |
+| --------- | --------- |
+| `clean`   | 清理构建产生的文件 |
 | `default` | 项目的核心构建过程 |
-| `site` | 生成项目站点文档 |
+| `site`    | 生成项目站点文档  |
 
-### 7.2 default 生命周期
+## 7.2 default 生命周期
 
-| 阶段（Phase） | 作用 |
-|---|---|
-| `validate` | 验证项目是否正确 |
-| `initialize` | 初始化构建状态 |
-| `generate-sources` | 生成源代码 |
-| `process-sources` | 处理源代码 |
-| `generate-resources` | 生成资源文件 |
-| `process-resources` | 处理资源文件 |
-| `compile` | 编译主代码 |
-| `process-classes` | 处理编译后的类 |
-| `generate-test-sources` | 生成测试源代码 |
-| `process-test-sources` | 处理测试源代码 |
-| `generate-test-resources` | 生成测试资源 |
-| `process-test-resources` | 处理测试资源 |
-| `test-compile` | 编译测试代码 |
-| `process-test-classes` | 处理测试类 |
-| `test` | 执行单元测试 |
-| `prepare-package` | 打包前准备 |
-| `package` | 打包项目 |
-| `pre-integration-test` | 集成测试前准备 |
-| `integration-test` | 执行集成测试 |
-| `post-integration-test` | 集成测试后处理 |
-| `verify` | 验证构建结果 |
-| `install` | 安装到本地仓库 |
-| `deploy` | 发布到远程仓库 |
+| 阶段（Phase）                 | 作用       |
+| ------------------------- | -------- |
+| `validate`                | 验证项目是否正确 |
+| `initialize`              | 初始化构建状态  |
+| `generate-sources`        | 生成源代码    |
+| `process-sources`         | 处理源代码    |
+| `generate-resources`      | 生成资源文件   |
+| `process-resources`       | 处理资源文件   |
+| `compile`                 | 编译主代码    |
+| `process-classes`         | 处理编译后的类  |
+| `generate-test-sources`   | 生成测试源代码  |
+| `process-test-sources`    | 处理测试源代码  |
+| `generate-test-resources` | 生成测试资源   |
+| `process-test-resources`  | 处理测试资源   |
+| `test-compile`            | 编译测试代码   |
+| `process-test-classes`    | 处理测试类    |
+| `test`                    | 执行单元测试   |
+| `prepare-package`         | 打包前准备    |
+| `package`                 | 打包项目     |
+| `pre-integration-test`    | 集成测试前准备  |
+| `integration-test`        | 执行集成测试   |
+| `post-integration-test`   | 集成测试后处理  |
+| `verify`                  | 验证构建结果   |
+| `install`                 | 安装到本地仓库  |
+| `deploy`                  | 发布到远程仓库  |
 
 ### 7.3 为什么 mvn test 会自动编译？
 
@@ -454,8 +453,7 @@ Maven 生命周期是对项目构建过程的标准化管理。Maven
 mvn test
 ```
 
-Maven 会从 default 生命周期起点执行到 `test` 阶段，而不只是单独执行
-test：
+Maven 会从 default 生命周期起点执行到 `test` 阶段，而不只是单独执行： 
 
 ``` text
 mvn test
