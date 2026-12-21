@@ -333,8 +333,7 @@ Windows 通常为：
 C:\Users\用户名\.m2\repository
 ```
 
-本地仓库用于缓存下载的依赖、保存本地安装的构件和 Maven
-插件，减少重复下载。可以在 `settings.xml` 中修改：
+本地仓库用于缓存下载的依赖、保存本地安装的构件和 Mave 插件，减少重复下载。可以在 `settings.xml` 中修改：
 
 ``` xml
 <settings>
@@ -354,9 +353,7 @@ C:\Users\用户名\.m2\repository
 
 ### 6.4 私服在企业开发中的作用
 
-私服可以保存公司内部公共
-JAR、管理内部构件版本、缓存外部依赖、统一依赖来源并控制访问权限。例如公司将
-`company-common` 发布到私服，其他项目通过坐标即可依赖：
+私服可以保存公司内部公共 JAR、管理内部构件版本、缓存外部依赖、统一依赖来源并控制访问权限。例如公司将 `company-common` 发布到私服，其他项目通过坐标即可依赖：
 
 ``` xml
 <dependency>
@@ -407,12 +404,9 @@ JAR、管理内部构件版本、缓存外部依赖、统一依赖来源并控�
 </mirrors>
 ```
 
-`pom.xml` 通常随项目提交到 Git；`settings.xml`
-通常保存在开发者本地或构建服务器。私服账号密码应放在 `settings.xml` 的
-`servers` 中，不要直接写进项目 POM。
+`pom.xml` 通常随项目提交到 Git；`settings.xml` 通常保存在开发者本地或构建服务器。私服账号密码应放在 `settings.xml` 的 `servers` 中，不要直接写进项目 POM。
 
 ## 7. Maven 生命周期（Lifecycle）
-
 ### 7.1 什么是生命周期？
 
 Maven 生命周期是对项目构建过程的标准化管理。Maven
