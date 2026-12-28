@@ -467,8 +467,7 @@ mvn test
    +-- test
 ```
 
-因此会先编译主代码和测试代码，再执行测试。同理，`mvn package` 会执行到
-`package` 阶段之前的相关阶段。
+因此会先编译主代码和测试代码，再执行测试。同理，`mvn package` 会执行到 `package` 阶段之前的相关阶段。
 
 ### 7.4 clean 生命周期
 
@@ -484,8 +483,7 @@ mvn test
 mvn clean
 ```
 
-通常会删除项目的 `target/` 目录。修改代码生成配置、怀疑旧 class
-文件影响运行，或 IDE 与 Maven 构建结果不一致时，可以先 clean 再构建。
+通常会删除项目的 `target/` 目录。修改代码生成配置、怀疑旧 class 文件影响运行，或 IDE 与 Maven 构建结果不一致时，可以先 clean 再构建。
 
 ### 7.5 site 生命周期
 
@@ -493,7 +491,7 @@ mvn clean
 `pre-site -> site -> post-site -> site-deploy`，主要用于生成项目文档、报告和站点，普通
 Spring Boot 业务开发中使用频率较低。
 
-### 7.6 常见 Maven 命令
+## 7.6 常见 Maven 命令
 
 | 命令 | 作用 |
 |---|---|
@@ -523,9 +521,8 @@ Maven 项目使用。它不是安装到操作系统，也不是部署到服务�
 **deploy：** 将构件发布到远程 Maven
 仓库，供团队或其他项目使用，需要配置远程仓库和认证信息。
 
-## 8. Maven 插件（Plugins）
-
-### 8.1 插件是什么？
+# 8. Maven 插件（Plugins）
+## 8.1 插件是什么？
 
 Maven 本质上是一个插件执行框架。生命周期阶段通常通过绑定插件的 Goal
 来完成实际工作。
