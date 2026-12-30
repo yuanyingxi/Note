@@ -550,17 +550,17 @@ mvn compiler:compile
 
 ### 8.3 常见 Maven 插件
 
-| 插件 | 作用 | 使用场景 |
-|---|---|---|
-| `maven-clean-plugin` | 清理构建目录 | 删除 target |
-| `maven-compiler-plugin` | 编译 Java 代码 | 指定 JDK 编译目标 |
-| `maven-surefire-plugin` | 执行单元测试 | JUnit 测试 |
-| `maven-failsafe-plugin` | 执行集成测试 | 集成测试 |
-| `maven-jar-plugin` | 生成 JAR | 普通 Java 项目 |
-| `maven-war-plugin` | 生成 WAR | Web 项目 |
-| `maven-install-plugin` | 安装到本地仓库 | 本地模块复用 |
-| `maven-deploy-plugin` | 发布到远程仓库 | 私服发布 |
-| `spring-boot-maven-plugin` | Spring Boot 打包运行 | 生成可执行 JAR |
+| 插件                         | 作用               | 使用场景        |
+| -------------------------- | ---------------- | ----------- |
+| `maven-clean-plugin`       | 清理构建目录           | 删除 target   |
+| `maven-compiler-plugin`    | 编译 Java 代码       | 指定 JDK 编译目标 |
+| `maven-surefire-plugin`    | 执行单元测试           | JUnit 测试    |
+| `maven-failsafe-plugin`    | 执行集成测试           | 集成测试        |
+| `maven-jar-plugin`         | 生成 JAR           | 普通 Java 项目  |
+| `maven-war-plugin`         | 生成 WAR           | Web 项目      |
+| `maven-install-plugin`     | 安装到本地仓库          | 本地模块复用      |
+| `maven-deploy-plugin`      | 发布到远程仓库          | 私服发布        |
+| `spring-boot-maven-plugin` | Spring Boot 打包运行 | 生成可执行 JAR   |
   `spring-boot-maven-plugin`   Spring Boot 打包运行   生成可执行 JAR
 
 ### 8.4 配置插件
